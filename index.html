@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+    <link rel="stylesheet" href="index.css" />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined"
+    />
+  </head>
+  <body>
+    <div class="container">
+      <form class="todo-form">
+        <input type="text" class="task-input" placeholder="Add a task..." />
+        <button type="submit" class="add-btn" >Add</button>
+      </form>
+      <p class="error-view"></p>
+      <ul class="task-list"></ul>
+    </div>
+    <div class="backdrop"></div>
+    <div class="edit-section">
+      <form class="edit-form">
+        <input
+          type="text"
+          class="edit-input"
+          placeholder="Add your new task..."
+        />
+        <div>
+          <button type="button" class="cancel-edit-btn">Cancel</button>
+          <button type="button" class="confirm-edit-btn">Edit</button>
+        </div>
+      </form>
+    </div>
+    <script type="module" src="js/index.js"></script>
+  </body>
+</html>
