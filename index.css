@@ -1,0 +1,244 @@
+:root {
+  --bg-color-primary: #d2d0bc;
+  --bg-color-secondary: #fef5ec;
+  --color-input: #ede3d2;
+  --color-success: #758a72;
+  --color-text: #383a3e;
+  --color-danger: #ff6f61;
+}
+
+@font-face {
+  font-family: "iranyekan";
+  src: url("assets/iranyekanwebmedium.2d4f96e5.woff") format("woff");
+}
+
+* {
+  font-family: iranyekan, "Gill Sans", "Gill Sans MT", Calibri, "Trebuchet MS",
+    sans-serif;
+  padding: 0;
+  margin: 0;
+  box-sizing: border-box;
+}
+
+body {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 100vw;
+  height: 100vh;
+  overflow: hidden;
+  background-color: var(--bg-color-primary);
+}
+
+.container {
+  width: 90%;
+  max-width: 800px;
+  height: 80%;
+  border-radius: 15px;
+  background-color: var(--bg-color-secondary);
+  padding: 25px 15px;
+  overflow: auto;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+.todo-form {
+  display: flex;
+  justify-content: center;
+  gap: 5px;
+  width: 100%;
+  max-width: 600px;
+  margin: auto;
+}
+
+.error-view {
+  width: 100%;
+  height: 20px;
+  max-width: 600px;
+  margin: 10px auto 0;
+  color: red;
+  font-size: 12px;
+}
+
+.task-input {
+  background-color: var(--color-input);
+  color: var(--color-text);
+  border: none;
+  outline: none;
+  padding: 10px 15px;
+  width: 100%;
+  border-radius: 5px;
+}
+
+.add-btn {
+  background-color: var(--color-success);
+  color: #fff;
+  border: none;
+  cursor: pointer;
+  padding: 10px 15px;
+  border-radius: 5px;
+}
+
+.task-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  width: 100%;
+  max-width: 600px;
+  margin: 50px auto;
+  padding: 10px 0;
+  list-style: none;
+}
+
+.task-item {
+  display: flex;
+  align-items: center;
+  color: var(--color-text);
+  gap: 10px;
+  transition: all 0.2s;
+}
+
+.active-task-item {
+  opacity: 0.6;
+  transition: all 0.2s;
+}
+
+.task-item__details {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  overflow-wrap: break-word;
+  word-break: break-word;
+}
+
+.active-task-item__details {
+  text-decoration: line-through;
+}
+
+.checkbox {
+  width: 15px;
+  min-width: 15px;
+  height: 15px;
+  border: 1px solid transparent;
+  background-color: #ddd;
+  border-radius: 50%;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.checkbox:hover {
+  background-color: var(--bg-color-primary);
+}
+
+.active-checkbox,
+.active-checkbox:hover {
+  background: var(--color-success);
+  transition: all 0.2s;
+}
+
+.delete-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 2px;
+  border-radius: 5px;
+  cursor: pointer;
+  border: none;
+  color: var(--color-text);
+  background-color: var(--color-danger);
+  margin-left: auto;
+}
+
+.edit-btn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 2px;
+  border-radius: 5px;
+  cursor: pointer;
+  border: none;
+  color: var(--color-text);
+  background-color: #f4a261;
+}
+
+.delete-btn:hover,
+.edit-btn:hover {
+  transform: scale(1.1);
+}
+
+.backdrop {
+  position: fixed;
+  z-index: 100;
+  width: 100vw;
+  height: 100vh;
+  background-color: var(--color-success);
+  opacity: 0;
+  pointer-events: none;
+  transition: all 0.3s;
+}
+
+.backdrop-active {
+  opacity: 0.2;
+  pointer-events: all;
+  transition: all 0.3s;
+}
+
+.edit-section {
+  position: absolute;
+  z-index: 200;
+  opacity: 0;
+  width: 90%;
+  max-width: 400px;
+  height: 20%;
+  background-color: var(--color-success);
+  border-radius: 10px;
+  pointer-events: none;
+  transition: all 0.3s;
+}
+
+.edit-section-active {
+  opacity: 1;
+  pointer-events: all;
+  transition: all 0.3s;
+}
+
+.edit-form {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.edit-input {
+  background-color: var(--color-input);
+  color: var(--color-text);
+  border: 2px solid transparent;
+  outline: none;
+  padding: 10px 15px;
+  width: 70%;
+  border-radius: 5px;
+}
+
+.confirm-edit-btn {
+  background-color: var(--color-input);
+  color: var(--color-text);
+  border: none;
+  cursor: pointer;
+  padding: 10px 15px;
+  border-radius: 5px;
+  width: 70px;
+}
+
+.cancel-edit-btn {
+  background-color: var(--color-danger);
+  color: var(--color-text);
+  border: none;
+  cursor: pointer;
+  padding: 10px 15px;
+  border-radius: 5px;
+  width: 70px;
+}
