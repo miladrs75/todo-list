@@ -25,16 +25,7 @@ It supports creating, editing, and deleting tasks, and it saves tasks locally us
 
 You can view the live project here:
 
-👉 **[LIVE_DEMO_LINK]**
+https://miladrs75.github.io/todo-list/
 
 
----
 
-
-## Notes
-
-JavaScript is used for the app logic and LocalStorage. No build step required — just open `index.html` in the browser.
-
----
-
-If you want, I can replace `[LIVE_DEMO_LINK]` with your actual link and make a commit for you. Or I can provide a slightly longer README with screenshots and usage examples.
