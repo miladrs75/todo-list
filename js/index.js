@@ -1,15 +1,10 @@
 import { handleAddTask } from "./addTasks.js";
 import { handleActions } from "./actions.js";
-import { handleEditActions } from "./editActions.js";
 
 const form = document.querySelector(".todo-form");
 const input = document.querySelector(".task-input");
 const taskList = document.querySelector(".task-list");
 const errorView = document.querySelector(".error-view");
-const editSection = document.querySelector(".edit-section");
-const editInput = document.querySelector(".edit-input");
-const editForm = document.querySelector(".edit-form");
-const backdrop = document.querySelector(".backdrop");
 
 let tasks = [];
 try {
@@ -46,18 +41,4 @@ form.addEventListener("submit", (e) =>
   handleAddTask(e, input, errorView, taskList)
 );
 
-taskList.addEventListener("click", (e) =>
-  handleActions(e, editSection, backdrop, editInput)
-);
-
-editSection.addEventListener("click", (e) =>
-  handleEditActions(e, editInput, editSection, backdrop)
-);
-
-editForm.addEventListener("submit", (e) => e.preventDefault());
-
-backdrop.addEventListener("click", () => {
-  editSection.classList.remove("edit-section-active");
-  backdrop.classList.remove("backdrop-active");
-  editInput.style.borderColor = "transparent";
-});
+taskList.addEventListener("click", handleActions);
