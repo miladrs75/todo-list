@@ -1,29 +1,18 @@
-import { selectedItemForEdit } from "./actions.js";
+const params = new URLSearchParams(location.search);
+const id = params.get("id");
 
-export function handleEditActions(e, editInput, editSection, backdrop) {
-  if (e.target.closest(".confirm-edit-btn")) {
-    if (editInput.value.trim() === "") {
-      editInput.style.borderColor = "red";
-    } else {
-      selectedItemForEdit.querySelector(".task-item__details").innerText =
-        editInput.value;
+let tasks = JSON.parse(localStorage.getItem("tasks")) || [];
+let currentTask = tasks.find((t) => t.id == id);
 
-      const id = Number(selectedItemForEdit.dataset.id);
-      let tasks = JSON.parse(localStorage.getItem("tasks")) || [];
-      tasks = tasks.map((t) =>
-        t.id === id ? { ...t, text: editInput.value } : t
-      );
-      localStorage.setItem("tasks", JSON.stringify(tasks));
+const input = document.querySelector(".edit-input");
+input.value = currentTask.text;
 
-      editSection.classList.remove("edit-section-active");
-      backdrop.classList.remove("backdrop-active");
-      editInput.style.borderColor = "transparent";
-    }
-  }
+const form = document.querySelector(".edit-form");
 
-  if (e.target.closest(".cancel-edit-btn")) {
-    editSection.classList.remove("edit-section-active");
-    backdrop.classList.remove("backdrop-active");
-    editInput.style.borderColor = "transparent";
-  }
-}
+form.addEventListener("submit", (e) => {
+  e.preventDefault();
+  if (input.value.trim() === "") return alert("Task cannot be empty");
+  currentTask.text = input.value;
+  localStorage.setItem("tasks", JSON.stringify(tasks));
+  location.replace("index.html");
+});
