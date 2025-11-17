@@ -1,6 +1,4 @@
-export let selectedItemForEdit = null;
-
-export function handleActions(e, editSection, backdrop, editInput) {
+export function handleActions(e) {
   if (e.target.closest(".checkbox")) {
     const taskItem = e.target.closest(".task-item");
     e.target.closest(".checkbox").classList.toggle("active-checkbox");
@@ -11,9 +9,13 @@ export function handleActions(e, editSection, backdrop, editInput) {
 
     const id = Number(taskItem.dataset.id);
     let tasks = JSON.parse(localStorage.getItem("tasks")) || [];
+
     tasks = tasks.map((t) =>
-      t.id === id ? { ...t, completed: taskItem.classList.contains("active-task-item") } : t
+      t.id === id
+        ? { ...t, completed: taskItem.classList.contains("active-task-item") }
+        : t
     );
+
     localStorage.setItem("tasks", JSON.stringify(tasks));
   }
 
@@ -24,17 +26,13 @@ export function handleActions(e, editSection, backdrop, editInput) {
     li.remove();
 
     let tasks = JSON.parse(localStorage.getItem("tasks")) || [];
-    tasks = tasks.filter((t) =>t.id !== id);
+    tasks = tasks.filter((t) => t.id !== id);
     localStorage.setItem("tasks", JSON.stringify(tasks));
   }
 
   if (e.target.closest(".edit-btn")) {
-    selectedItemForEdit = e.target.closest(".task-item");
-    editSection.classList.add("edit-section-active");
-    backdrop.classList.add("backdrop-active");
-    editInput.focus();
-    editInput.value = selectedItemForEdit.querySelector(
-      ".task-item__details"
-    ).innerText;
+    const li = e.target.closest(".task-item");
+    const id = li.dataset.id;
+    location.href = `edit.html?id=${id}`;
   }
 }
